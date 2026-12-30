@@ -10,10 +10,11 @@ import { CELL_COUNT, type MemoryNineMiss, type MemoryNineState } from "./MemoryN
 export type RandomSource = () => number;
 
 /**
- * Memory Nine: nine face-down boxes hide the numbers 1-9. On your turn, flip
- * boxes looking for 1, then 2, then 3… Each correct flip lets you keep
- * going. A wrong flip ends your turn and every box is hidden again. The
- * first player to reveal all nine in order within a single turn wins.
+ * Memory Nine: nine face-down tiles hide the ranks 1-9 (shown to players as
+ * the letters A-I). On your turn, flip tiles looking for 1, then 2, then 3…
+ * Each correct flip lets you keep going. A wrong flip ends your turn and
+ * every tile is hidden again. The first player to reveal all nine in order
+ * within a single turn wins.
  *
  * The layout is shuffled once per game, so remembering what you (and your
  * opponent) uncovered is the whole strategy. There are no draws.

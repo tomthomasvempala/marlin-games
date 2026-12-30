@@ -13,7 +13,10 @@ export interface MemoryNineMiss {
 }
 
 export interface MemoryNineState extends TurnBasedState {
-  /** `layout[cellIndex]` is the number (1-9) behind that box. Shuffled once per game. */
+  /**
+   * `layout[cellIndex]` is the rank (1-9) behind that tile; the UI shows ranks
+   * as the letters A-I. Shuffled once per game.
+   */
   readonly layout: readonly number[];
   /** Boxes revealed so far this turn, in order: `revealed[i]` holds number `i + 1`. */
   readonly revealed: readonly number[];

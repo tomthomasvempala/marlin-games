@@ -11,7 +11,7 @@ See [`architecture.md`](./architecture.md) and [`domain-model.md`](./domain-mode
 
 | Game            | Id            | Summary                                                                                                                                                                                                  |
 | --------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Memory Nine** | `memory-nine` | 3×3 hidden boxes hold 1–9. Flip them in order: a correct flip keeps your turn, a wrong one ends it and hides everything. First to find all nine in a single turn wins. The layout is shuffled once per game. |
+| **Memory Nine** | `memory-nine` | 3×3 hidden tiles hold the letters A–I. Flip them in order: a correct flip keeps your turn, a wrong one ends it and hides everything. First to find all nine in a single turn wins. The layout is shuffled once per game. |
 
 ## Stack
 
