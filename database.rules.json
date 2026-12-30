@@ -1,0 +1,61 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "auth != null && data.exists() && (data.child('players/player1/id').val() === auth.uid || data.child('players/player2/id').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && newData.child('players/player1/id').val() === auth.uid && newData.child('status').val() === 'WAITING' && !newData.child('players/player2').exists()) || (data.exists() && newData.exists() && data.child('status').val() !== 'ABANDONED' && (data.child('players/player1/id').val() === auth.uid || data.child('players/player2/id').val() === auth.uid)) || (data.exists() && !newData.exists() && data.child('players/player1/id').val() === auth.uid))",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z2-9]{6}$/) && newData.hasChildren(['gameType', 'status', 'createdAt', 'updatedAt', 'version', 'players']) && (newData.child('status').val() === 'WAITING' || newData.hasChild('state')) && (newData.child('status').val() !== 'COMPLETED' || newData.hasChild('result'))",
+
+        "gameType": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{1,40}$/) && (!data.exists() || newData.val() === data.val())"
+        },
+        "status": {
+          ".validate": "newData.isString() && ((!data.exists() && newData.val() === 'WAITING') || (data.exists() && (newData.val() === data.val() || newData.val() === 'ABANDONED' || (data.val() === 'WAITING' && newData.val() === 'IN_PROGRESS' && newData.parent().child('players/player2').exists()) || (data.val() === 'IN_PROGRESS' && newData.val() === 'COMPLETED') || (data.val() === 'COMPLETED' && newData.val() === 'IN_PROGRESS'))))"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && (!data.exists() || newData.val() === data.val())"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 300000"
+        },
+        "version": {
+          ".validate": "newData.isNumber() && ((!data.exists() && newData.val() === 0) || newData.val() === data.val() || newData.val() === data.val() + 1)"
+        },
+        "players": {
+          ".validate": "newData.hasChild('player1')",
+          "player1": {
+            ".validate": "newData.hasChildren(['id', 'displayName']) && (!data.exists() || (newData.child('id').val() === data.child('id').val() && newData.child('displayName').val() === data.child('displayName').val()))",
+            "id": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128" },
+            "displayName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24" },
+            "$other": { ".validate": false }
+          },
+          "player2": {
+            ".write": "auth != null && !data.exists() && newData.child('id').val() === auth.uid && data.parent().parent().child('status').val() === 'WAITING' && data.parent().child('player1/id').val() !== auth.uid",
+            ".validate": "newData.hasChildren(['id', 'displayName']) && (data.exists() ? (newData.child('id').val() === data.child('id').val() && newData.child('displayName').val() === data.child('displayName').val()) : (newData.child('id').val() === auth.uid && newData.child('id').val() !== newData.parent().child('player1/id').val()))",
+            "id": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 128" },
+            "displayName": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24" },
+            "$other": { ".validate": false }
+          },
+          "$other": { ".validate": false }
+        },
+        "state": {
+          ".validate": "newData.isString() && newData.val().length <= 20000"
+        },
+        "result": {
+          ".validate": "newData.hasChild('isDraw')",
+          "isDraw": { ".validate": "newData.isBoolean()" },
+          "winnerId": {
+            ".validate": "newData.isString() && newData.parent().child('isDraw').val() === false && (newData.val() === newData.parent().parent().child('players/player1/id').val() || newData.val() === newData.parent().parent().child('players/player2/id').val())"
+          },
+          "$other": { ".validate": false }
+        },
+        "abandonedBy": {
+          ".validate": "newData.isString() && ((data.exists() && newData.val() === data.val()) || newData.val() === auth.uid)"
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
