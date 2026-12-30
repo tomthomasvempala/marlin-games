@@ -15,7 +15,7 @@ See [`architecture.md`](./architecture.md) and [`domain-model.md`](./domain-mode
 
 ## Stack
 
-React · TypeScript · Vite · Tailwind CSS · React Router · Firebase (Anonymous Auth + Realtime Database) · Vitest. Hosted as a static site (Cloudflare Pages).
+React · TypeScript · Vite · Tailwind CSS · React Router · Firebase (Anonymous Auth + Realtime Database) · Vitest. Hosted as a static site on Cloudflare (Workers static assets).
 
 ## Getting started
 
@@ -83,7 +83,7 @@ The home list, mode selection, pass-and-play, online rooms, rematch and leave fl
 ## Online setup
 
 1. Create a Firebase project. Enable **Authentication → Anonymous** and create a **Realtime Database**.
-2. Register a web app and copy its config into `.env.local` (see `.env.example`).
+2. Register a web app and copy its config into `.env.local` for development (see `.env.example`). Production builds read `.env.production`.
 3. Deploy the security rules: `npx firebase-tools deploy --only database` (after `firebase login` and `firebase use --add`).
 
 ### Local emulators
@@ -111,8 +111,10 @@ The host creates `rooms/{CODE}` and takes `player1`. The guest opens `/room/CODE
 
 **Known limitation:** game rules run on the clients. A modified client that is seated in a room could write an illegal (but well-formed) state. That's acceptable for a private game between friends, but it is not cheat-proof. Move the transitions in `src/application/online/room.ts` into a Cloud Function if that ever matters. The same applies to hidden information: in Memory Nine the shuffled layout is part of the shared room state, so a seated player could peek at it with dev tools. Room cleanup (old/abandoned rooms) is not implemented yet. Rooms carry `createdAt`/`updatedAt` for it.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers)
 
-- Build command: `npm run build`, output directory: `dist`.
-- Add the `VITE_FIREBASE_*` variables in the Pages project settings.
-- No `404.html` is shipped, so Pages serves `index.html` for client-side routes like `/room/ABC123`.
+The site is a Cloudflare Worker serving the static build, deployed by Workers Builds on every push to `main`.
+
+- **Build command:** `npm run build`. **Deploy command:** `npx wrangler deploy`.
+- `wrangler.jsonc` serves `dist/` and falls back to `index.html` for app routes such as `/room/ABC123`. Its `name` must match the Worker's name in the dashboard.
+- The production Firebase config is committed in `.env.production`. It's public web config that ships in the bundle anyway; no dashboard variables are needed.

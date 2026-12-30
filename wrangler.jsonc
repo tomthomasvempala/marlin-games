@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker serving the static Vite build.
+  // `name` must match the Worker's name in the Cloudflare dashboard.
+  "name": "marlin-games",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for app routes such as /room/ABC123.
+    "not_found_handling": "single-page-application"
+  }
+}

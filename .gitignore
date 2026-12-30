@@ -18,6 +18,9 @@ firebase-debug.log*
 database-debug.log*
 *-debug.log
 
+# Cloudflare
+.wrangler
+
 # Logs
 logs
 *.log
