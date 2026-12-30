@@ -11,6 +11,7 @@ import { ConnectionIndicator } from "../components/ConnectionIndicator";
 import { GameScreen } from "../components/GameScreen";
 import { LoadingState, Spinner } from "../components/LoadingState";
 import { Notice } from "../components/Notice";
+import { Divider } from "../components/Ornaments";
 import { PageLayout } from "../components/PageLayout";
 import { TextField } from "../components/TextField";
 import { useDisplayName } from "../hooks/useDisplayName";
@@ -56,7 +57,7 @@ function RoomSession({ code, displayName }: { code: string; displayName: string 
   if (state.phase === "connecting") {
     return (
       <PageLayout title={`Room ${code}`} backTo="/">
-        <LoadingState label="Joining room…" />
+        <LoadingState label="Entering the room…" />
       </PageLayout>
     );
   }
@@ -95,7 +96,7 @@ function OnlineMatch({ module, code, room, uid, connection }: OnlineMatchProps) 
   const [isLeaving, setLeaving] = useState(false);
 
   const handleLeave = async (confirmFirst: boolean) => {
-    if (confirmFirst && !window.confirm("Leave this game? It will end for both of you.")) return;
+    if (confirmFirst && !window.confirm("Leave the table? The game will end for you both.")) return;
     setLeaving(true);
     try {
       await leave();
@@ -120,8 +121,8 @@ function OnlineMatch({ module, code, room, uid, connection }: OnlineMatchProps) 
   const abandonedMessage =
     room.status === "ABANDONED"
       ? room.abandonedBy === uid
-        ? "You left this game."
-        : `${leaver?.displayName ?? "Your friend"} left the game.`
+        ? "You left the table."
+        : `${leaver?.displayName ?? "Your friend"} has left the table.`
       : null;
 
   if (!session) {
@@ -146,13 +147,13 @@ function OnlineMatch({ module, code, room, uid, connection }: OnlineMatchProps) 
         actions={
           isAbandoned ? (
             <ButtonLink to="/" fullWidth>
-              Back to games
+              Return to the games
             </ButtonLink>
           ) : (
             <>
               {isCompleted && (
                 <Button onClick={rematch} fullWidth disabled={session.isPending}>
-                  Rematch
+                  Another round
                 </Button>
               )}
               <Button
@@ -161,7 +162,7 @@ function OnlineMatch({ module, code, room, uid, connection }: OnlineMatchProps) 
                 disabled={isLeaving}
                 fullWidth
               >
-                Leave game
+                Leave the table
               </Button>
             </>
           )
@@ -188,7 +189,7 @@ function WaitingRoom({ code, onCancel, isLeaving }: { code: string; onCancel: ()
   const share = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Marlin Games", text: `Join my game! Room code: ${code}`, url: inviteUrl });
+        await navigator.share({ title: "Marlin Games", text: `Join me for a game! Room code: ${code}`, url: inviteUrl });
         return;
       } catch {
         // Cancelled or unsupported; fall back to copying the link.
@@ -199,31 +200,32 @@ function WaitingRoom({ code, onCancel, isLeaving }: { code: string; onCancel: ()
 
   return (
     <div className="flex flex-1 flex-col gap-6">
-      <section className="flex flex-col items-center gap-4 rounded-3xl bg-white/5 p-6 text-center ring-1 ring-white/10">
-        <p className="text-sm font-semibold tracking-wider text-slate-400 uppercase">Room code</p>
+      <section className="panel flex flex-col items-center gap-3 px-6 pt-5 pb-6 text-center">
+        <p className="smallcaps text-ink-500">Your room code</p>
         <button
           type="button"
           onClick={() => copy(code, "code")}
-          className="font-mono text-5xl font-black tracking-[0.2em] text-white"
+          className="font-display text-5xl font-bold tracking-[0.18em] text-ink-900"
           aria-label={`Room code ${code.split("").join(" ")}. Tap to copy.`}
         >
           {code}
         </button>
-        <p className="h-5 text-sm text-cyan-300" aria-live="polite">
-          {copied === "code" ? "Code copied!" : copied === "link" ? "Invite link copied!" : ""}
+        <Divider className="w-40" />
+        <p className="h-6 text-blood-600 italic" aria-live="polite">
+          {copied === "code" ? "Code copied." : copied === "link" ? "Invitation link copied." : ""}
         </p>
         <Button onClick={share} fullWidth>
-          Share invite
+          Send invitation
         </Button>
       </section>
 
-      <div className="flex items-center justify-center gap-3 text-slate-300">
+      <div className="flex items-center justify-center gap-3 text-ink-700 italic">
         <Spinner className="size-5" />
-        <span>Waiting for your friend to join…</span>
+        <span>Awaiting your challenger…</span>
       </div>
 
       <Button variant="ghost" onClick={onCancel} disabled={isLeaving} className="mt-auto" fullWidth>
-        Cancel room
+        Close the room
       </Button>
     </div>
   );
@@ -244,11 +246,11 @@ function NamePrompt({
   };
 
   return (
-    <PageLayout title="Join a room" backTo="/">
+    <PageLayout title="Join a game" backTo="/">
       <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
         <div>
-          <h2 className="text-2xl font-bold">You've been invited!</h2>
-          <p className="mt-1 text-sm text-slate-400">What should your friend see you as?</p>
+          <h2 className="font-display text-2xl font-semibold">You have been summoned</h2>
+          <p className="mt-1 text-ink-700 italic">By what name shall your friend know you?</p>
         </div>
         <TextField
           label="Your name"
@@ -260,7 +262,7 @@ function NamePrompt({
           onChange={(event) => onChange(event.target.value)}
         />
         <Button type="submit" fullWidth className="mt-auto">
-          Join game
+          Take your seat
         </Button>
       </form>
     </PageLayout>
@@ -288,7 +290,7 @@ function RoomMessage({
           </ButtonLink>
         )}
         <ButtonLink to="/" fullWidth>
-          Back to games
+          Return to the games
         </ButtonLink>
       </div>
     </PageLayout>

@@ -1,11 +1,42 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans:
-    ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Typography: Roman inscriptional capitals for titles, old-style serif for text. */
+  --font-display: "Cinzel", "Trajan Pro", Georgia, serif;
+  --font-decorative: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-body: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
 
-  /* Delayed so it plays after a card has flipped over. */
+  /* Aged paper */
+  --color-parchment-50: #fbf5e4;
+  --color-parchment-100: #f3e6c4;
+  --color-parchment-200: #e9d6a8;
+  --color-parchment-300: #dbc08a;
+  --color-parchment-400: #c6a36a;
+
+  /* Iron-gall ink */
+  --color-ink-400: #8a6d4f;
+  --color-ink-500: #6e5238;
+  --color-ink-700: #4a3422;
+  --color-ink-900: #2b1b10;
+
+  /* Wax seals and heraldry */
+  --color-blood-500: #a8321f;
+  --color-blood-600: #8b2318;
+  --color-blood-700: #6e1a14;
+  --color-royal-500: #34508a;
+  --color-royal-700: #22365e;
+  --color-forest-500: #4f7442;
+  --color-forest-700: #2f4a2a;
+
+  /* Gilding */
+  --color-gold-300: #e6c877;
+  --color-gold-400: #d4a947;
+  --color-gold-500: #b8892f;
+  --color-gold-600: #8f6a22;
+
+  /* Delayed so it plays after a tile has flipped over. */
   --animate-shake: shake 0.45s ease-in-out 0.35s;
+  --animate-spin-slow: spin 3s linear infinite;
 
   @keyframes shake {
     0%,
@@ -23,24 +54,80 @@
   }
 }
 
+:root {
+  /* Fine paper grain, generated rather than shipped as an image. */
+  --paper-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0 0.12  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply min-h-dvh bg-slate-950 font-sans text-slate-100 antialiased;
+    @apply min-h-dvh font-body text-[1.0625rem] text-ink-900 antialiased;
+    background-color: var(--color-parchment-200);
     background-image:
-      radial-gradient(60rem 30rem at 50% -10rem, rgb(14 116 144 / 0.35), transparent),
-      radial-gradient(40rem 20rem at 100% 100%, rgb(30 64 175 / 0.2), transparent);
+      radial-gradient(ellipse at 50% 40%, transparent 50%, rgb(110 70 30 / 0.28) 100%),
+      radial-gradient(circle at 15% 10%, rgb(255 248 225 / 0.7), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgb(160 110 50 / 0.12), transparent 40%),
+      var(--paper-grain);
     background-attachment: fixed;
     overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: rgb(139 35 24 / 0.25);
   }
 
   button,
   a {
     touch-action: manipulation;
   }
+}
+
+/* A sheet of parchment with a ruled double border. */
+@utility panel {
+  border-radius: 3px;
+  background-color: var(--color-parchment-100);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgb(255 250 232 / 0.75), transparent 60%),
+    var(--paper-grain);
+  border: 1px solid rgb(74 52 34 / 0.45);
+  box-shadow:
+    inset 0 0 0 3px var(--color-parchment-100),
+    inset 0 0 0 4px rgb(74 52 34 / 0.25),
+    0 1px 0 rgb(255 250 232 / 0.6),
+    0 6px 14px -8px rgb(43 27 16 / 0.55);
+}
+
+/* Dark oak, used for the backs of game pieces. */
+@utility wood {
+  background-color: #452a17;
+  background-image:
+    repeating-linear-gradient(94deg, rgb(255 230 190 / 0.05) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(87deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 13px),
+    linear-gradient(160deg, #5c3a20, #34200f);
+}
+
+/* Small, spaced capitals for labels and section headings. */
+@utility smallcaps {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/*
+ * Unambiguous figures. Cinzel's "1" reads as a Roman "I", so numbers that
+ * matter (game pieces, targets) use EB Garamond's lining figures.
+ */
+@utility numeral {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
 }

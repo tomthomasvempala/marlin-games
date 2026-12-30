@@ -1,30 +1,25 @@
 import type { AnyGameModule } from "../games/types";
 
 const sizes = {
-  md: { box: "size-14 rounded-2xl", icon: "text-3xl", initials: "text-xl" },
-  lg: { box: "size-24 rounded-[2rem]", icon: "text-6xl", initials: "text-4xl" },
+  md: { box: "size-14", glyph: "text-3xl", inner: "inset-1" },
+  lg: { box: "size-24", glyph: "text-6xl", inner: "inset-1.5" },
 };
 
-function initials(title: string): string {
-  return title
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase())
-    .join("");
-}
-
-/** The game's icon, or its initials when it has none. */
+/**
+ * An illuminated capital, as in a manuscript: the game's first letter
+ * (or its icon, if it has one) on a red ground inside a gilt frame.
+ */
 export function GameIcon({ module, size = "md" }: { module: AnyGameModule; size?: keyof typeof sizes }) {
   const s = sizes[size];
   return (
     <span
       aria-hidden
-      className={`grid shrink-0 place-items-center bg-linear-to-br from-cyan-400/25 to-blue-500/25 ${s.box} ${
-        module.icon ? s.icon : `${s.initials} font-black tracking-tight text-cyan-100`
-      }`}
+      className={`relative grid shrink-0 place-items-center rounded-[3px] border-2 border-gold-500 bg-blood-600 shadow-[0_3px_8px_-3px_rgb(43_27_16/0.6)] ${s.box}`}
     >
-      {module.icon ?? initials(module.title)}
+      <span className={`absolute rounded-[2px] border border-gold-300/50 ${s.inner}`} />
+      <span className={`font-decorative leading-none font-bold text-gold-300 ${s.glyph}`}>
+        {module.icon ?? module.title.trim().charAt(0).toUpperCase()}
+      </span>
     </span>
   );
 }

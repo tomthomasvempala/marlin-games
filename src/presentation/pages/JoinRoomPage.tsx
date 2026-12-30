@@ -27,14 +27,14 @@ export function JoinRoomPage() {
   };
 
   return (
-    <PageLayout title="Join a room" backTo="/">
+    <PageLayout title="Join a game" backTo="/">
       {!isOnlineConfigured ? (
         <Notice tone="warning">Online play isn't set up on this site yet.</Notice>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
           <div>
-            <h2 className="text-2xl font-bold">Join your friend</h2>
-            <p className="mt-1 text-sm text-slate-400">Enter the code they shared with you.</p>
+            <h2 className="font-display text-2xl font-semibold">Answer the summons</h2>
+            <p className="mt-1 text-ink-700 italic">Enter the code your friend sent you.</p>
           </div>
           <TextField
             label="Room code"
@@ -45,7 +45,7 @@ export function JoinRoomPage() {
             autoComplete="off"
             autoCorrect="off"
             spellCheck={false}
-            className="text-center font-mono text-2xl tracking-[0.3em] uppercase"
+            className="text-center font-display text-2xl font-semibold tracking-[0.3em] uppercase placeholder:font-normal"
             onChange={(event) => {
               setCode(event.target.value);
               setError(null);
@@ -61,7 +61,7 @@ export function JoinRoomPage() {
           />
           {error && <Notice tone="error">{error}</Notice>}
           <Button type="submit" fullWidth className="mt-auto">
-            Join room
+            Enter the room
           </Button>
         </form>
       )}

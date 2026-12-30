@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from "react-router";
 import { ButtonLink } from "../components/Button";
+import { Divider } from "../components/Ornaments";
 import { PageLayout } from "../components/PageLayout";
 import { NotFoundPage } from "./NotFoundPage";
 
@@ -13,12 +14,12 @@ export function RouteErrorPage() {
   return (
     <PageLayout title="Something went wrong" backTo="/">
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
-        <p className="text-5xl" aria-hidden>
-          🌊
-        </p>
-        <p className="text-lg font-semibold">Something went wrong.</p>
-        <p className="text-sm text-slate-400">Try reloading the page.</p>
-        <ButtonLink to="/">Back to games</ButtonLink>
+        <p className="font-decorative text-3xl font-bold">Something has gone awry</p>
+        <Divider className="w-48" />
+        <p className="text-lg text-ink-700 italic">Try reloading the page.</p>
+        <ButtonLink to="/" className="mt-2">
+          Return to the games
+        </ButtonLink>
       </div>
     </PageLayout>
   );

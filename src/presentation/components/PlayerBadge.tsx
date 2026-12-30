@@ -1,36 +1,40 @@
 import type { Player } from "@/domain";
+import { Crown, Shield } from "./Ornaments";
 
 interface PlayerBadgeProps {
   player: Player;
-  /** Seat number shown as a small avatar (1-based). */
+  /** Seat number (1-based), shown as a Roman numeral on the player's shield. */
   seat: number;
   isActive?: boolean;
   isWinner?: boolean;
   isYou?: boolean;
 }
 
-const seatColors = ["from-cyan-400 to-sky-500", "from-amber-300 to-orange-500"];
+const seatColors = ["var(--color-blood-600)", "var(--color-royal-700)"];
+const numerals = ["I", "II", "III", "IV"];
 
 export function PlayerBadge({ player, seat, isActive, isWinner, isYou }: PlayerBadgeProps) {
   return (
     <div
-      className={`flex min-w-0 flex-1 items-center gap-2 rounded-2xl p-2 pr-3 ring-1 transition ${
-        isActive ? "bg-white/10 ring-cyan-300/60" : "bg-white/5 ring-white/10"
+      className={`panel flex min-w-0 flex-1 items-center gap-2.5 p-2.5 pr-3 transition ${
+        isActive ? "outline-2 outline-offset-1 outline-gold-500" : ""
       }`}
     >
-      <span
-        aria-hidden
-        className={`grid size-9 shrink-0 place-items-center rounded-xl bg-linear-to-br text-sm font-bold text-slate-950 ${
-          seatColors[(seat - 1) % seatColors.length]
-        }`}
-      >
-        {isWinner ? "👑" : seat}
+      <span className="relative shrink-0">
+        {isWinner && <Crown className="absolute -top-3.5 left-1/2 size-5 -translate-x-1/2" />}
+        <Shield className="h-10 w-9" fill={seatColors[(seat - 1) % seatColors.length]!} />
+        <span
+          aria-hidden
+          className="absolute inset-0 grid place-items-center pb-1 font-display text-sm font-bold text-gold-300"
+        >
+          {numerals[seat - 1] ?? seat}
+        </span>
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold text-white">{player.displayName}</span>
-        <span className="block text-xs text-slate-400">
+        <span className="block truncate font-display font-semibold">{player.displayName}</span>
+        <span className="block text-sm text-ink-500 italic">
           {isYou ? "You" : `Player ${seat}`}
-          {isActive && <span className="text-cyan-300"> · to move</span>}
+          {isActive && <span className="text-blood-600 not-italic"> · to move</span>}
         </span>
       </span>
     </div>

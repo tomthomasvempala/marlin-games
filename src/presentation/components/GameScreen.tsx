@@ -6,12 +6,12 @@ import { Notice } from "./Notice";
 import { PlayerBadge } from "./PlayerBadge";
 
 const toneClasses: Record<StatusTone, string> = {
-  turn: "text-cyan-200",
-  waiting: "text-slate-300",
-  win: "text-emerald-300",
-  lose: "text-rose-200",
-  draw: "text-amber-200",
-  neutral: "text-slate-300",
+  turn: "text-ink-900",
+  waiting: "text-ink-500 italic",
+  win: "text-forest-700",
+  lose: "text-blood-700",
+  draw: "text-gold-600",
+  neutral: "text-ink-500",
 };
 
 interface GameScreenProps<TState, TAction> {
@@ -35,7 +35,7 @@ export function GameScreen<TState, TAction>({ module, session, banner, actions }
 
   return (
     <div className="flex flex-1 flex-col gap-5">
-      <div className="flex gap-2">
+      <div className="flex gap-3 pt-2">
         {snapshot.players.map((player, index) => (
           <PlayerBadge
             key={player.id}
@@ -48,7 +48,7 @@ export function GameScreen<TState, TAction>({ module, session, banner, actions }
         ))}
       </div>
 
-      <p aria-live="polite" className={`text-center text-xl font-bold ${toneClasses[status.tone]}`}>
+      <p aria-live="polite" className={`text-center font-display text-xl font-semibold ${toneClasses[status.tone]}`}>
         {status.text}
       </p>
 

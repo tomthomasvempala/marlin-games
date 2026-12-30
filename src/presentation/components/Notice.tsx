@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 
 type Tone = "info" | "warning" | "error";
 
-const tones: Record<Tone, string> = {
-  info: "bg-white/5 ring-white/10 text-slate-200",
-  warning: "bg-amber-400/10 ring-amber-300/30 text-amber-100",
-  error: "bg-rose-500/10 ring-rose-400/30 text-rose-100",
+const accents: Record<Tone, string> = {
+  info: "bg-ink-500",
+  warning: "bg-gold-500",
+  error: "bg-blood-600",
 };
 
 interface NoticeProps {
@@ -19,18 +19,21 @@ export function Notice({ tone = "info", title, children, onDismiss }: NoticeProp
   return (
     <div
       role={tone === "error" ? "alert" : "status"}
-      className={`flex items-start gap-3 rounded-2xl p-4 text-sm ring-1 ${tones[tone]}`}
+      className={`panel relative flex items-start gap-3 overflow-hidden py-4 pr-4 pl-5 ${
+        tone === "error" ? "text-blood-700" : ""
+      }`}
     >
+      <span aria-hidden className={`absolute inset-y-0 left-0 w-1 ${accents[tone]}`} />
       <div className="min-w-0 flex-1">
-        {title && <p className="font-semibold">{title}</p>}
-        {children && <div className={title ? "mt-1 opacity-80" : ""}>{children}</div>}
+        {title && <p className="font-display font-semibold">{title}</p>}
+        {children && <div className={title ? "mt-1 italic" : ""}>{children}</div>}
       </div>
       {onDismiss && (
         <button
           type="button"
           onClick={onDismiss}
           aria-label="Dismiss"
-          className="-m-1 grid size-8 shrink-0 place-items-center rounded-full opacity-70 hover:bg-white/10 hover:opacity-100"
+          className="-m-1 grid size-8 shrink-0 place-items-center rounded-full font-display text-ink-500 hover:bg-ink-900/5 hover:text-ink-900"
         >
           ✕
         </button>

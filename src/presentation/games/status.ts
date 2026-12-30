@@ -21,28 +21,28 @@ export function describeStatus<TState, TAction>(
   const { players, result, status } = snapshot;
 
   if (status === "COMPLETED" && result) {
-    if (result.isDraw) return { text: "It's a draw!", tone: "draw" };
+    if (result.isDraw) return { text: "A stalemate", tone: "draw" };
     const winner = nameOf(players, result.winnerId);
     if (mode === "ONLINE") {
       return localPlayerIds.includes(result.winnerId ?? "")
-        ? { text: "You win! 🎉", tone: "win" }
-        : { text: `${winner} wins`, tone: "lose" };
+        ? { text: "Victory is yours!", tone: "win" }
+        : { text: `${winner} is victorious`, tone: "lose" };
     }
-    return { text: `${winner} wins! 🎉`, tone: "win" };
+    return { text: `${winner} is victorious!`, tone: "win" };
   }
 
-  if (status === "ABANDONED") return { text: "Game ended early", tone: "neutral" };
-  if (status !== "IN_PROGRESS") return { text: "Getting ready…", tone: "neutral" };
+  if (status === "ABANDONED") return { text: "The game was abandoned", tone: "neutral" };
+  if (status !== "IN_PROGRESS") return { text: "Setting the board…", tone: "neutral" };
 
   const active = game.getActivePlayerIds(snapshot);
   if (mode === "OFFLINE") {
     return active.length === 1
-      ? { text: `${nameOf(players, active[0])}'s turn`, tone: "turn" }
+      ? { text: `${nameOf(players, active[0])}'s move`, tone: "turn" }
       : { text: "Make your move", tone: "turn" };
   }
 
-  if (actingPlayerId) return { text: "Your turn", tone: "turn" };
+  if (actingPlayerId) return { text: "Your move", tone: "turn" };
   return active.length === 1
-    ? { text: `Waiting for ${nameOf(players, active[0])}…`, tone: "waiting" }
-    : { text: "Waiting for the other player…", tone: "waiting" };
+    ? { text: `Awaiting ${nameOf(players, active[0])}…`, tone: "waiting" }
+    : { text: "Awaiting the other player…", tone: "waiting" };
 }

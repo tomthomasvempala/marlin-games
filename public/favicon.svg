@@ -1,12 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset="1" stop-color="#2563eb"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <!-- Stylized marlin: bill, body, dorsal fin and forked tail -->
-  <path fill="#f8fafc" d="M6 33.5l17-2.5c3-6 9-9 16-8.5l3-7 2.5 8c3 1.2 5.5 3 7.5 5.5l6-6-2.5 10 2.5 10-6-6c-4 4.5-10 6.5-17 5.5-6-.8-10.5-3.5-12-7.5z"/>
-  <circle cx="30" cy="31" r="1.8" fill="#0f172a"/>
+  <!-- Heraldic shield bearing a marlin -->
+  <path d="M32 3 L57 10.5 V30 C57 45.5 46.5 55.5 32 61 C17.5 55.5 7 45.5 7 30 V10.5 Z" fill="#8b2318" stroke="#d4a947" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M32 8.5 L52.5 14.5 V30 C52.5 42.5 44 51 32 55.8 C20 51 11.5 42.5 11.5 30 V14.5 Z" fill="none" stroke="#e6c877" stroke-opacity="0.45" stroke-width="1"/>
+  <g transform="translate(12.5 12) scale(0.62)" fill="#f3e6c4">
+    <path d="M6 33.5l17-2.5c3-6 9-9 16-8.5l3-7 2.5 8c3 1.2 5.5 3 7.5 5.5l6-6-2.5 10 2.5 10-6-6c-4 4.5-10 6.5-17 5.5-6-.8-10.5-3.5-12-7.5z"/>
+  </g>
+  <circle cx="31.1" cy="31.2" r="1.2" fill="#2b1b10"/>
 </svg>

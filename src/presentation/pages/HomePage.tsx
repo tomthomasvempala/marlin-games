@@ -1,29 +1,26 @@
 import { isOnlineConfigured } from "@/infrastructure/firebase/config";
 import { ButtonLink } from "../components/Button";
 import { GameCard } from "../components/GameCard";
+import { Logo } from "../components/Logo";
+import { Divider } from "../components/Ornaments";
 import { PageLayout } from "../components/PageLayout";
 import { gameModules } from "../games/registry";
 
 export function HomePage() {
   return (
     <PageLayout>
-      <section className="pt-4">
-        <h1 className="text-4xl font-black tracking-tight text-white">
-          Play together,
-          <br />
-          <span className="bg-linear-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">
-            anywhere.
-          </span>
-        </h1>
-        <p className="mt-3 text-slate-400">
-          Quick two-player games for you and a friend. Share one phone, or play online in a private
-          room.
+      <section className="flex flex-col items-center pt-6 text-center">
+        <Logo className="h-20 w-20 drop-shadow-[0_4px_6px_rgb(43_27_16/0.35)]" />
+        <h1 className="mt-4 font-decorative text-4xl leading-tight font-bold text-ink-900">Marlin Games</h1>
+        <Divider className="mt-3 w-56" />
+        <p className="mt-3 max-w-xs text-lg text-ink-700 italic">
+          Contests of wit for two players, at one table or across the realm.
         </p>
       </section>
 
       <section aria-labelledby="games-heading" className="flex flex-col gap-3">
-        <h2 id="games-heading" className="text-sm font-semibold tracking-wider text-slate-400 uppercase">
-          Games
+        <h2 id="games-heading" className="smallcaps text-center text-ink-500">
+          Choose a game
         </h2>
         {gameModules.length > 0 ? (
           <ul className="flex flex-col gap-3">
@@ -34,21 +31,18 @@ export function HomePage() {
             ))}
           </ul>
         ) : (
-          <div className="rounded-3xl border border-dashed border-white/15 p-8 text-center">
-            <p className="text-4xl" aria-hidden>
-              🎣
-            </p>
-            <p className="mt-3 font-semibold text-white">No games yet</p>
-            <p className="mt-1 text-sm text-slate-400">The first game is on its way.</p>
+          <div className="panel p-8 text-center">
+            <p className="font-display font-semibold">No games yet</p>
+            <p className="mt-1 text-ink-700 italic">The first is being carved as we speak.</p>
           </div>
         )}
       </section>
 
       {isOnlineConfigured && (
         <section className="mt-auto flex flex-col gap-2 pt-4">
-          <p className="text-center text-sm text-slate-400">Got a code from a friend?</p>
+          <p className="text-center text-ink-700 italic">Has a friend sent you a code?</p>
           <ButtonLink to="/join" variant="secondary" fullWidth>
-            Join a room
+            Join a game
           </ButtonLink>
         </section>
       )}

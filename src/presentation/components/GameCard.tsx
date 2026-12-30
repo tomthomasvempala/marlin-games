@@ -1,21 +1,20 @@
 import { Link } from "react-router";
 import type { AnyGameModule } from "../games/types";
 import { GameIcon } from "./GameIcon";
+import { ChevronRight } from "./Ornaments";
 
 export function GameCard({ module }: { module: AnyGameModule }) {
   return (
     <Link
       to={`/play/${module.game.gameType}`}
-      className="group flex items-center gap-4 rounded-3xl bg-white/5 p-4 ring-1 ring-white/10 transition hover:bg-white/8 active:scale-[0.99]"
+      className="panel group flex items-center gap-4 p-4 transition hover:brightness-[1.03] active:translate-y-px"
     >
       <GameIcon module={module} />
       <span className="min-w-0 flex-1">
-        <span className="block font-semibold text-white">{module.title}</span>
-        <span className="block truncate text-sm text-slate-400">{module.description}</span>
+        <span className="block font-display text-lg font-semibold">{module.title}</span>
+        <span className="block text-ink-700 italic">{module.description}</span>
       </span>
-      <span aria-hidden className="text-2xl text-slate-500 transition group-hover:translate-x-0.5 group-hover:text-slate-300">
-        ›
-      </span>
+      <ChevronRight className="size-5 shrink-0 text-ink-500 transition group-hover:translate-x-0.5" />
     </Link>
   );
 }

@@ -1,12 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { MemoryNineAction } from "@/domain/games/memory-nine/MemoryNineAction";
 import { CELL_COUNT, type MemoryNineMiss, type MemoryNineState } from "@/domain/games/memory-nine/MemoryNineState";
 import type { GameBoardProps } from "../types";
 
-/** How long a miss stays visible (to both players) before the boxes flip back. */
+/** How long a miss stays visible (to both players) before the tiles flip back. */
 const MISS_DISPLAY_MS = 1500;
 
 type Face = "hidden" | "found" | "miss";
+
+function Numeral({ value }: { value: number | undefined }) {
+  return <span className="numeral text-[1.15em]">{value}</span>;
+}
 
 /**
  * Shows each *new* miss for a moment, then clears it. A miss that already
@@ -49,29 +53,37 @@ export function MemoryNineBoard({
   const target = state.revealed.length + 1;
   const currentName = players.find((player) => player.id === state.currentTurnPlayerId)?.displayName;
 
-  let caption: { text: string; className: string } | null = null;
+  let caption: { text: ReactNode; className: string } | null = null;
   if (miss) {
-    caption = { text: `Miss! That was ${state.layout[miss.cellIndex]}.`, className: "text-rose-300" };
+    caption = {
+      text: <>Alas! That was <Numeral value={state.layout[miss.cellIndex]} />.</>,
+      className: "text-blood-600",
+    };
   } else if (isCompleted) {
-    caption = { text: "All nine found!", className: "text-emerald-300" };
+    caption = { text: "All nine are found!", className: "text-forest-700" };
   } else if (status === "IN_PROGRESS") {
     caption = actingPlayerId
-      ? { text: `Find ${target}`, className: "text-white" }
-      : { text: `${currentName ?? "They"} is looking for ${target}`, className: "text-slate-300" };
+      ? { text: <>Seek the <Numeral value={target} /></>, className: "text-ink-900" }
+      : {
+          text: <>{currentName ?? "They"} seeks the <Numeral value={target} /></>,
+          className: "text-ink-500 italic",
+        };
   }
+
+  const pipColor = isCompleted ? "bg-forest-500" : miss ? "bg-blood-500" : "bg-gold-500";
 
   return (
     <div className="flex w-full max-w-sm flex-col gap-4">
       <div className="flex flex-col items-center gap-3">
-        <p aria-live="polite" className={`h-8 text-2xl font-black ${caption?.className ?? ""}`}>
+        <p aria-live="polite" className={`h-8 font-display text-2xl font-semibold ${caption?.className ?? ""}`}>
           {caption?.text}
         </p>
-        <ol aria-label={`${progress} of ${CELL_COUNT} found this turn`} className="flex w-full gap-1.5">
+        <ol aria-label={`${progress} of ${CELL_COUNT} found this turn`} className="flex items-center gap-3">
           {faces.map((_, index) => (
             <li
               key={index}
-              className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
-                index < progress ? (isCompleted ? "bg-emerald-400" : miss ? "bg-rose-400" : "bg-cyan-400") : "bg-white/10"
+              className={`size-2.5 rotate-45 border border-ink-700/50 transition-colors duration-300 ${
+                index < progress ? pipColor : "bg-transparent"
               }`}
             />
           ))}
@@ -80,7 +92,7 @@ export function MemoryNineBoard({
 
       <div className="grid grid-cols-3 gap-3">
         {faces.map((face, cell) => (
-          <Box
+          <Tile
             key={cell}
             cell={cell}
             face={face}
@@ -95,31 +107,33 @@ export function MemoryNineBoard({
   );
 }
 
-interface BoxProps {
+interface TileProps {
   cell: number;
   face: Face;
-  /** Only provided once the box is face up, so hidden numbers never reach the DOM. */
+  /** Only provided once the tile is face up, so hidden numbers never reach the DOM. */
   number: number | null;
   isCompleted: boolean;
   disabled: boolean;
   onPick: () => void;
 }
 
-function Box({ cell, face, number, isCompleted, disabled, onPick }: BoxProps) {
-  const frontColor =
+const tileShadow = "shadow-[0_3px_0_rgb(43_27_16/0.55),0_7px_12px_-5px_rgb(43_27_16/0.6)]";
+
+function Tile({ cell, face, number, isCompleted, disabled, onPick }: TileProps) {
+  const front =
     face === "miss"
-      ? "bg-rose-500 text-white shadow-rose-500/30"
+      ? "border-blood-700 bg-blood-600 text-parchment-50"
       : isCompleted
-        ? "bg-emerald-400 text-slate-950 shadow-emerald-400/30"
-        : "bg-cyan-400 text-slate-950 shadow-cyan-400/30";
+        ? "border-gold-600 bg-linear-to-br from-gold-300 to-gold-500 text-ink-900"
+        : "border-ink-700/50 bg-parchment-50 text-ink-900";
 
   return (
     <button
       type="button"
       onClick={onPick}
       disabled={disabled}
-      aria-label={number === null ? `Box ${cell + 1}, hidden` : `Box ${cell + 1}, number ${number}`}
-      className={`group relative aspect-square perspective-[800px] outline-none select-none enabled:active:scale-95 ${
+      aria-label={number === null ? `Tile ${cell + 1}, hidden` : `Tile ${cell + 1}, number ${number}`}
+      className={`group relative aspect-square perspective-[800px] outline-none select-none enabled:active:translate-y-0.5 ${
         face === "miss" ? "animate-shake" : ""
       } transition-transform motion-reduce:animate-none`}
     >
@@ -128,15 +142,19 @@ function Box({ cell, face, number, isCompleted, disabled, onPick }: BoxProps) {
           face === "hidden" ? "" : "rotate-y-180"
         }`}
       >
-        {/* Back: face-down box */}
-        <span className="absolute inset-0 grid place-items-center rounded-2xl bg-linear-to-br from-slate-700 to-slate-800 shadow-lg ring-1 ring-white/10 backface-hidden group-enabled:group-hover:from-slate-600 group-focus-visible:ring-2 group-focus-visible:ring-cyan-300">
-          <span aria-hidden className="size-3 rounded-full bg-white/15" />
-        </span>
-        {/* Front: the number */}
+        {/* Back: a dark oak tile with a gilt frame. */}
         <span
-          className={`absolute inset-0 grid rotate-y-180 place-items-center rounded-2xl text-5xl font-black shadow-lg backface-hidden ${frontColor}`}
+          className={`wood absolute inset-0 grid place-items-center rounded-[4px] border border-[#2a1609] backface-hidden ${tileShadow} group-enabled:group-hover:brightness-115 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-gold-500`}
         >
-          {number}
+          <span aria-hidden className="absolute inset-1.5 rounded-[2px] border border-gold-400/35" />
+          <span aria-hidden className="size-3 rotate-45 border border-gold-400/70 bg-gold-500/25" />
+        </span>
+        {/* Front: the numeral. */}
+        <span
+          className={`absolute inset-0 grid rotate-y-180 place-items-center rounded-[4px] border backface-hidden ${tileShadow} ${front}`}
+        >
+          <span aria-hidden className="absolute inset-1.5 rounded-[2px] border border-current opacity-20" />
+          <span className="numeral text-6xl leading-none">{number}</span>
         </span>
       </span>
     </button>

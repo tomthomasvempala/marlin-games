@@ -16,7 +16,7 @@ export function OfflineGamePage() {
   const module = findGameModule(gameType);
   const [players, setPlayers] = useState<Player[] | null>(null);
 
-  if (!module) return <NotFoundPage message="We couldn't find that game." />;
+  if (!module) return <NotFoundPage message="No such game exists in these lands." />;
 
   const backTo = `/play/${module.game.gameType}`;
 
@@ -47,8 +47,8 @@ function PlayerSetup({ playerCount, onStart }: { playerCount: number; onStart: (
   return (
     <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
       <div>
-        <h2 className="text-2xl font-bold">Who's playing?</h2>
-        <p className="mt-1 text-sm text-slate-400">Names are optional. Pass the phone between turns.</p>
+        <h2 className="font-display text-2xl font-semibold">Who sits at the table?</h2>
+        <p className="mt-1 text-ink-700 italic">Names are optional. Pass the device between turns.</p>
       </div>
       {names.map((name, index) => (
         <TextField
@@ -64,7 +64,7 @@ function PlayerSetup({ playerCount, onStart }: { playerCount: number; onStart: (
         />
       ))}
       <Button type="submit" fullWidth className="mt-auto">
-        Start game
+        Begin
       </Button>
     </form>
   );
@@ -88,11 +88,11 @@ function OfflineMatch({ module, players, onChangePlayers }: OfflineMatchProps) {
         <>
           {isOver ? (
             <Button onClick={restart} fullWidth>
-              Play again
+              Another round
             </Button>
           ) : (
             <Button variant="secondary" onClick={restart} fullWidth>
-              Restart
+              Start over
             </Button>
           )}
           <div className="grid grid-cols-2 gap-3">

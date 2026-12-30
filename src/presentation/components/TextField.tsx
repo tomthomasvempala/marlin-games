@@ -11,13 +11,13 @@ export function TextField({ label, hint, className = "", id, ...props }: TextFie
 
   return (
     <label htmlFor={inputId} className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-slate-300">{label}</span>
+      <span className="smallcaps text-ink-700">{label}</span>
       <input
         id={inputId}
-        className={`min-h-12 rounded-2xl bg-white/5 px-4 text-base text-white ring-1 ring-white/10 transition placeholder:text-slate-500 focus:bg-white/8 focus:ring-2 focus:ring-cyan-300 focus:outline-none ${className}`}
+        className={`min-h-12 rounded-[3px] border border-ink-700/45 bg-parchment-50/70 px-4 text-lg text-ink-900 shadow-[inset_0_1px_3px_rgb(43_27_16/0.15)] transition placeholder:text-ink-400/70 placeholder:italic focus:border-blood-600 focus:bg-parchment-50 focus:ring-1 focus:ring-blood-600 focus:outline-none ${className}`}
         {...props}
       />
-      {hint && <span className="text-xs text-slate-500">{hint}</span>}
+      {hint && <span className="text-sm text-ink-500 italic">{hint}</span>}
     </label>
   );
 }

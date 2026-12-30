@@ -22,7 +22,7 @@ export function CreateRoomPage() {
   const [isCreating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (!module) return <NotFoundPage message="We couldn't find that game." />;
+  if (!module) return <NotFoundPage message="No such game exists in these lands." />;
 
   const backTo = `/play/${module.game.gameType}`;
   const unavailable = !isOnlineConfigured
@@ -48,15 +48,15 @@ export function CreateRoomPage() {
   };
 
   return (
-    <PageLayout title={`${module.title} online`} backTo={backTo}>
+    <PageLayout title={module.title} backTo={backTo}>
       {unavailable ? (
         <Notice tone="warning">{unavailable}</Notice>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-4">
           <div>
-            <h2 className="text-2xl font-bold">Create a private room</h2>
-            <p className="mt-1 text-sm text-slate-400">
-              You'll get a code to share with your friend. Only the two of you can play.
+            <h2 className="font-display text-2xl font-semibold">Open a private room</h2>
+            <p className="mt-1 text-ink-700 italic">
+              You'll receive a code to send your friend. Only the two of you may enter.
             </p>
           </div>
           <TextField
@@ -69,7 +69,7 @@ export function CreateRoomPage() {
           />
           {error && <Notice tone="error">{error}</Notice>}
           <Button type="submit" fullWidth className="mt-auto" disabled={isCreating}>
-            {isCreating ? "Creating room…" : "Create room"}
+            {isCreating ? "Opening the room…" : "Open the room"}
           </Button>
         </form>
       )}
