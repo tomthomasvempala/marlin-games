@@ -86,7 +86,9 @@ export function GamePage() {
           to={`/play/${module.game.gameType}/offline`}
           icon={<CrossedSwords className="size-9" />}
           title="At one table"
-          description="Pass the device between turns."
+          description={
+            module.game.minPlayers === 1 ? "Right here on this device." : "Pass the device between turns."
+          }
         />
         <ModeOption
           to={`/play/${module.game.gameType}/online`}

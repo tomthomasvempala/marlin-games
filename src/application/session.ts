@@ -11,9 +11,14 @@ export interface PlayableSession<TState, TAction> {
   readonly localPlayerIds: readonly PlayerId[];
   /** The local player allowed to act right now, or `null` when waiting on someone else. */
   readonly actingPlayerId: PlayerId | null;
-  /** True while an action is being committed (online). */
+  /** True while actions are being committed (online). */
   readonly isPending: boolean;
   readonly error: string | null;
-  submitAction(action: TAction): void;
+  /**
+   * Submits an action as `asPlayerId`, or as `actingPlayerId` if omitted.
+   * `asPlayerId` must be a local player; it lets simultaneous games played
+   * on one device say who is acting. Actions are applied in order.
+   */
+  submitAction(action: TAction, asPlayerId?: PlayerId): void;
   clearError(): void;
 }

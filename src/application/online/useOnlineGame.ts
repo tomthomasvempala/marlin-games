@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Game, GameSnapshot } from "@/domain";
 import { updateRoom } from "@/infrastructure/firebase/rooms";
 import { describeError } from "../errors";
@@ -32,7 +32,8 @@ export function useOnlineGame<TState, TAction>(
   room: RoomRecord,
   uid: string,
 ): OnlineGameController<TState, TAction> {
-  const [isPending, setPending] = useState(false);
+  const [pendingCount, setPendingCount] = useState(0);
+  const isPending = pendingCount > 0;
   const [error, setError] = useState<string | null>(null);
 
   const snapshot = useMemo(() => decodeSnapshot(room, game), [room, game]);
@@ -47,33 +48,41 @@ export function useOnlineGame<TState, TAction>(
     );
   }, [code, game, isReadyToStart]);
 
+  // Commits run one at a time, in order, so quick successive actions (such
+  // as pen strokes) are never dropped or reordered.
+  const queue = useRef<Promise<void>>(Promise.resolve());
+
   const commit = useCallback(
-    async (transition: (current: RoomRecord) => RoomTransition) => {
-      setPending(true);
+    (transition: (current: RoomRecord) => RoomTransition) => {
+      setPendingCount((count) => count + 1);
       setError(null);
-      const rejection = { message: null as string | null };
-      try {
-        await updateRoom(code, (current) => {
-          const outcome = transition(current);
-          rejection.message = outcome.ok ? null : outcome.error;
-          return outcome.ok ? outcome.room : undefined;
-        });
-        if (rejection.message) setError(rejection.message);
-      } catch (cause) {
-        setError(describeError(cause));
-      } finally {
-        setPending(false);
-      }
+      const run = async () => {
+        const rejection = { message: null as string | null };
+        try {
+          await updateRoom(code, (current) => {
+            const outcome = transition(current);
+            rejection.message = outcome.ok ? null : outcome.error;
+            return outcome.ok ? outcome.room : undefined;
+          });
+          if (rejection.message) setError(rejection.message);
+        } catch (cause) {
+          setError(describeError(cause));
+        } finally {
+          setPendingCount((count) => count - 1);
+        }
+      };
+      queue.current = queue.current.then(run);
+      return queue.current;
     },
     [code],
   );
 
   const submitAction = useCallback(
-    (action: TAction) => {
-      if (isPending) return;
+    (action: TAction, asPlayerId?: string) => {
+      if (asPlayerId !== undefined && asPlayerId !== uid) return;
       void commit((current) => applyRoomAction(current, game, uid, action, Date.now()));
     },
-    [commit, game, uid, isPending],
+    [commit, game, uid],
   );
 
   const rematch = useCallback(() => {

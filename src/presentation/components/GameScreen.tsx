@@ -30,23 +30,25 @@ interface GameScreenProps<TState, TAction> {
 export function GameScreen<TState, TAction>({ module, session, banner, actions }: GameScreenProps<TState, TAction>) {
   const { snapshot, localPlayerIds, actingPlayerId } = session;
   const activeIds = module.game.getActivePlayerIds(snapshot);
-  const status = describeStatus(module.game, session);
+  const status = module.describeStatus?.(session) ?? describeStatus(module.game, session);
   const { Board } = module;
 
   return (
     <div className="flex flex-1 flex-col gap-5">
-      <div className="flex gap-3 pt-2">
-        {snapshot.players.map((player, index) => (
-          <PlayerBadge
-            key={player.id}
-            player={player}
-            seat={index + 1}
-            isActive={activeIds.length < snapshot.players.length && activeIds.includes(player.id)}
-            isWinner={snapshot.result?.winnerId === player.id}
-            isYou={session.mode === "ONLINE" && localPlayerIds.includes(player.id)}
-          />
-        ))}
-      </div>
+      {snapshot.players.length > 1 && (
+        <div className="flex gap-3 pt-2">
+          {snapshot.players.map((player, index) => (
+            <PlayerBadge
+              key={player.id}
+              player={player}
+              seat={index + 1}
+              isActive={activeIds.length < snapshot.players.length && activeIds.includes(player.id)}
+              isWinner={snapshot.result?.winnerId === player.id}
+              isYou={session.mode === "ONLINE" && localPlayerIds.includes(player.id)}
+            />
+          ))}
+        </div>
+      )}
 
       <p aria-live="polite" className={`text-center font-display text-xl font-semibold ${toneClasses[status.tone]}`}>
         {status.text}
@@ -65,6 +67,7 @@ export function GameScreen<TState, TAction>({ module, session, banner, actions }
           actingPlayerId={actingPlayerId}
           localPlayerIds={localPlayerIds}
           disabled={session.isPending || actingPlayerId === null}
+          isPending={session.isPending}
           onAction={session.submitAction}
         />
       </div>

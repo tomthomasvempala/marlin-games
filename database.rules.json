@@ -41,7 +41,7 @@
           "$other": { ".validate": false }
         },
         "state": {
-          ".validate": "newData.isString() && newData.val().length <= 20000"
+          ".validate": "newData.isString() && newData.val().length <= 250000"
         },
         "result": {
           ".validate": "newData.hasChild('isDraw')",

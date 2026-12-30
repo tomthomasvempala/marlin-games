@@ -12,6 +12,7 @@ See [`architecture.md`](./architecture.md) and [`domain-model.md`](./domain-mode
 | Game            | Id            | Summary                                                                                                                                                                                                  |
 | --------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Memory Nine** | `memory-nine` | 3×3 hidden tiles hold the letters A–I. Flip them in order: a correct flip keeps your turn, a wrong one ends it and hides everything. First to find all nine in a single turn wins. The layout is shuffled once per game. |
+| **Tic-Tac-Draw** | `tic-tac-draw` | A shared tic-tac-toe board with no rules: both players draw freely and at the same time, each in their own ink. Clearing the board needs both players to agree. No winner. The first game built on `Game` directly rather than `TurnBasedGame`. |
 
 ## Stack
 

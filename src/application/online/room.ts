@@ -36,7 +36,12 @@ export interface RoomRecord {
   readonly abandonedBy?: PlayerId;
 }
 
-export const MAX_STATE_LENGTH = 20_000;
+/**
+ * Upper bound for a room's encoded game state. Sized for a full Tic-Tac-Draw
+ * board (150 lines of up to 80 points, about 160 KB). Must match
+ * database.rules.json.
+ */
+export const MAX_STATE_LENGTH = 250_000;
 
 export type RoomTransition =
   | { readonly ok: true; readonly room: RoomRecord }
