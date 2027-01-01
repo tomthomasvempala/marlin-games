@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const APP_NAME = "Marlin Games";
+const APP_NAME = "Destiny Games";
 
 export function useDocumentTitle(title?: string): void {
   useEffect(() => {

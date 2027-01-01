@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { MAX_DISPLAY_NAME_LENGTH } from "@/domain";
 
-const STORAGE_KEY = "marlin-games:display-name";
+const STORAGE_KEY = "marlin-games:display-name"; // Internal key; kept so saved names survive the rename to Destiny Games.
 
 function readStoredName(): string {
   try {

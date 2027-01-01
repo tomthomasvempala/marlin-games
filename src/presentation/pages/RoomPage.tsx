@@ -189,7 +189,7 @@ function WaitingRoom({ code, onCancel, isLeaving }: { code: string; onCancel: ()
   const share = async () => {
     if (navigator.share) {
       try {
-        await navigator.share({ title: "Marlin Games", text: `Join me for a game! Room code: ${code}`, url: inviteUrl });
+        await navigator.share({ title: "Destiny Games", text: `Join me for a game! Room code: ${code}`, url: inviteUrl });
         return;
       } catch {
         // Cancelled or unsupported; fall back to copying the link.

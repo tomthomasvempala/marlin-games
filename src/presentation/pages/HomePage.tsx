@@ -11,7 +11,7 @@ export function HomePage() {
     <PageLayout>
       <section className="flex flex-col items-center pt-6 text-center">
         <Logo className="h-20 w-20 drop-shadow-[0_4px_6px_rgb(43_27_16/0.35)]" />
-        <h1 className="mt-4 font-decorative text-4xl leading-tight font-bold text-ink-900">Marlin Games</h1>
+        <h1 className="mt-4 font-decorative text-4xl leading-tight font-bold text-ink-900">Destiny Games</h1>
         <Divider className="mt-3 w-56" />
         <p className="mt-3 max-w-xs text-lg text-ink-700 italic">
           Contests of wit for two players, at one table or across the realm.
